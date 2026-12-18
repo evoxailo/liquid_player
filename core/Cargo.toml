@@ -1,0 +1,22 @@
+[package]
+name = "liquid_core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+symphonia = { version = "0.5", features = ["mp3", "flac", "ogg", "vorbis", "wav", "pcm"] } # или "0.6" — проверь в docs.rs, 0.5 самая стабильная по докам
+rusqlite = { version = "0.32", features = ["bundled"] } # или "0.44" с features = ["bundled"] — bundled критически важен для Android!
+thiserror = "2.0"
+tokio = { version = "1.42", features = ["full"] }
+log = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(target_os = "android")'.dependencies]
+oboe = "0.6"
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+cpal = "0.15"
