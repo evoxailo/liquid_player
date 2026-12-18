@@ -502,6 +502,9 @@ dependencies = [
 [[package]]
 name = "liquid_player"
 version = "0.1.0"
+dependencies = [
+ "liquid_core",
+]
 
 [[package]]
 name = "lock_api"

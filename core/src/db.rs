@@ -2,7 +2,6 @@ use rusqlite::{Connection, params};
 use std::path::Path;
 use crate::{Error, Result};
 
-
 #[derive(Debug, Clone)]
 pub struct Track {
     pub id: i64,
@@ -10,7 +9,6 @@ pub struct Track {
     pub artist: String,
     pub file_path: String,
 }
-
 
 pub struct Database {
     conn: Connection,
